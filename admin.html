@@ -1,0 +1,587 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Folks | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f1;
+            color: #171717;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #777;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+        }
+
+        .stat-card p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            font-size: 28px;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .panel h3 {
+            margin-bottom: 22px;
+            font-size: 21px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #111;
+        }
+
+        .help-text {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            padding: 13px 22px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: #111;
+            color: white;
+        }
+
+        .secondary-btn {
+            background: #e8e8e5;
+            color: #111;
+        }
+
+        .edit-btn {
+            background: #e8e8e5;
+            color: #111;
+            padding: 9px 13px;
+        }
+
+        .delete-btn {
+            background: #a32323;
+            color: white;
+            padding: 9px 13px;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 14px;
+            vertical-align: top;
+        }
+
+        th {
+            color: #777;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-image {
+            width: 55px;
+            height: 65px;
+            object-fit: cover;
+            background: #eee;
+            border-radius: 3px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        #message, #orderMessage {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .success {
+            color: #16733a;
+        }
+
+        .error {
+            color: #b00020;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 25px;
+            color: #888;
+        }
+
+        .muted-small {
+            color: #777;
+            font-size: 12px;
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .order-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 7px;
+            min-width: 125px;
+        }
+
+        .small-btn {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .status-select {
+            min-width: 125px;
+            padding: 9px;
+            font-size: 12px;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #eee;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background: #fff0c2;
+            color: #765400;
+        }
+
+        .status-confirmed {
+            background: #dcecff;
+            color: #174d85;
+        }
+
+        .status-shipped {
+            background: #e8ddff;
+            color: #57349a;
+        }
+
+        .status-delivered {
+            background: #d9f3df;
+            color: #17642d;
+        }
+
+        .status-cancelled {
+            background: #f8dddd;
+            color: #922323;
+        }
+
+        .order-details-row td {
+            background: #fafaf8;
+            padding: 20px;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: minmax(180px, 1fr) minmax(250px, 2fr);
+            gap: 25px;
+        }
+
+        .order-details h4 {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .order-details p {
+            color: #555;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .order-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 9px 0;
+            border-bottom: 1px solid #e8e8e5;
+        }
+
+        .order-item span {
+            color: #666;
+            font-size: 12px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 19px;
+            }
+
+            header span {
+                font-size: 11px;
+            }
+
+            .order-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>cool folks.</h1>
+        <span>ADMIN DASHBOARD</span>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <h2>Dashboard</h2>
+            <p>Manage your store products and customer orders.</p>
+        </div>
+
+        <!-- Dashboard statistics -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Products</p>
+                <h3 id="totalProducts">0</h3>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Categories</p>
+                <h3 id="totalCategories">0</h3>
+            </div>
+
+        </section>
+
+        <!-- Add / Edit Product Form -->
+
+        <section class="panel">
+
+            <h3 id="formTitle">Add New Product</h3>
+
+            <form id="productForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Product Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Example: Oversized Black Tee"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <input
+                            type="text"
+                            id="category"
+                            placeholder="Example: Tops"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (₹)</label>
+                        <input
+                            type="number"
+                            id="price"
+                            min="0"
+                            step="0.01"
+                            placeholder="999"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Product Image URL</label>
+                        <input
+                            type="url"
+                            id="image"
+                            placeholder="https://example.com/image.jpg"
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Product Description</label>
+                        <textarea
+                            id="description"
+                            placeholder="Describe your product..."
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sizes">Available Sizes</label>
+                        <input
+                            type="text"
+                            id="sizes"
+                            placeholder="S, M, L, XL"
+                        >
+                        <span class="help-text">
+                            Separate sizes with commas.
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="colors">Available Colours</label>
+                        <input
+                            type="text"
+                            id="colors"
+                            placeholder="Black:#111111, White:#ffffff"
+                        >
+                        <span class="help-text">
+                            Format: Colour name:Hex code
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="primary-btn" id="saveButton">
+                        Add Product
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="cancelButton"
+                        style="display:none"
+                        onclick="resetForm()"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+                <p id="message" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Product List -->
+
+        <section class="panel">
+
+            <h3>All Products</h3>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Product</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="productTable">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading products...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Customer Order Management -->
+
+        <section class="panel" id="ordersSection">
+
+            <h3>Customer Orders</h3>
+
+            <p class="help-text" style="margin-top:-12px; margin-bottom:18px;">
+                View order information and update the fulfilment status.
+                Select Details to view the delivery address and ordered items.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orderTable">
+                        <tr>
+                            <td colspan="7" class="empty-message">
+                                Loading orders...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p id="orderMessage" aria-live="polite"></p>
+
+        </section>
+
+    </main>
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

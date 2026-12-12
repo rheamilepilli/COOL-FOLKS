@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Personal Stylist | cool folks.</title>
+    <link rel="stylesheet" href="wardrobe.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">cool folks.</a>
+
+    <nav>
+        <a href="index.html">SHOP</a>
+        <a href="edit.html">THE EDIT</a>
+        <a href="wardrobe.html" class="active">AI STYLIST</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="intro">
+        <p class="eyebrow">YOUR PERSONAL FASHION ASSISTANT</p>
+        <h1>YOUR WARDROBE.<br>YOUR RULES.</h1>
+        <p>Make more out of what you already own.</p>
+    </section>
+
+    <!-- DIGITAL WARDROBE -->
+
+    <section class="wardrobe-section">
+
+        <div class="section-heading">
+            <p class="eyebrow">STEP 01</p>
+            <h2>MY WARDROBE</h2>
+            <p>Upload and organise the clothes you already own.</p>
+        </div>
+
+        <div class="upload-box">
+
+            <label for="clothing-upload" class="upload-button">
+                + ADD YOUR CLOTHES
+            </label>
+
+            <input
+                type="file"
+                id="clothing-upload"
+                accept="image/*"
+                multiple
+            >
+
+            <p>Upload shirts, jeans, dresses, shoes and accessories.</p>
+            <p class="small-note">Maximum image size: 2 MB per image.</p>
+
+        </div>
+
+        <div class="wardrobe-toolbar">
+
+            <input
+                type="search"
+                id="wardrobe-search"
+                placeholder="Search your wardrobe..."
+            >
+
+            <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="top">Tops</option>
+                <option value="bottom">Bottoms</option>
+                <option value="onepiece">Dresses & One-piece</option>
+                <option value="footwear">Footwear</option>
+                <option value="accessory">Accessories</option>
+                <option value="other">Other</option>
+            </select>
+
+        </div>
+
+        <p id="wardrobe-count" class="wardrobe-count"></p>
+
+        <div id="wardrobe-grid" class="wardrobe-grid">
+            <p class="empty-message">
+                Your wardrobe is empty. Add your first item!
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- AI STYLING SECTION -->
+
+    <section class="stylist-section">
+
+        <div class="section-heading">
+            <p class="eyebrow">STEP 02</p>
+            <h2>LET'S CREATE YOUR LOOK.</h2>
+            <p>Style your existing clothes for any occasion.</p>
+        </div>
+
+        <form id="stylist-form">
+
+            <label for="style-prompt">
+                WHAT KIND OF OUTFIT DO YOU WANT?
+            </label>
+
+            <textarea
+                id="style-prompt"
+                placeholder="Example: Create casual outfits using my black jeans..."
+                required
+            ></textarea>
+
+            <label for="occasion">OCCASION</label>
+
+            <select id="occasion">
+                <option value="Everyday">Everyday</option>
+                <option value="College">College</option>
+                <option value="Party">Party</option>
+                <option value="Date">Date</option>
+                <option value="Work">Work</option>
+                <option value="Travel">Travel</option>
+            </select>
+
+            <button type="submit" class="create-button">
+                CREATE MY OUTFIT →
+            </button>
+
+        </form>
+
+        <div
+            id="stylist-message"
+            class="stylist-message"
+            aria-live="polite"
+        >
+            Your outfit suggestions will appear here.
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>cool folks.</h2>
+    <p>STREETWEAR. YOUR WAY.</p>
+    <a href="index.html">BACK TO SHOP</a>
+</footer>
+
+<script src="wardrobe.js"></script>
+
+</body>
+</html>

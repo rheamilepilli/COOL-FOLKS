@@ -1,0 +1,332 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Edit | cool folks.</title>
+
+    <link rel="stylesheet" href="edit.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+
+        <a href="index.html" class="brand">cool folks.</a>
+
+        <nav>
+            <a href="index.html">SHOP</a>
+            <a href="edit.html" class="active">THE EDIT</a>
+        </nav>
+
+        <a href="index.html" class="header-cta">
+            BACK TO STORE ↗
+        </a>
+
+    </header>
+
+
+    <!-- INTRODUCTION -->
+    <section class="intro">
+
+        <p class="eyebrow">FASHION · CULTURE · IDEAS</p>
+
+        <h1>
+            THE COOL FOLKS
+            <span>EDIT.</span>
+        </h1>
+
+        <p class="intro-copy">
+            A closer look at what's happening in fashion —
+            from global street style to the ideas shaping
+            what we wear next.
+        </p>
+
+    </section>
+
+
+    <!-- FEATURED STORY -->
+    <section class="featured">
+
+        <div class="featured-image"></div>
+
+        <div class="featured-copy">
+
+            <p class="eyebrow">THE BIG PICTURE / TREND NOTES</p>
+
+            <h2>Personal style is the real trend.</h2>
+
+            <p>
+                Less about following every micro-trend,
+                more about finding the pieces, proportions
+                and details that feel like you.
+            </p>
+
+            <a href="#latest" class="text-link">
+                EXPLORE THE EDIT ↓
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- LATEST STORIES -->
+    <section class="latest" id="latest">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="eyebrow">FRESH PERSPECTIVES</p>
+                <h2>Stories worth knowing.</h2>
+            </div>
+
+            <p class="muted">
+                Browse the topics shaping fashion and culture.
+            </p>
+
+        </div>
+
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filters">
+
+            <button class="filter active" data-filter="all">
+                ALL
+            </button>
+
+            <button class="filter" data-filter="global">
+                GLOBAL TRENDS
+            </button>
+
+            <button class="filter" data-filter="streetwear">
+                STREETWEAR
+            </button>
+
+            <button class="filter" data-filter="runway">
+                RUNWAY
+            </button>
+
+            <button class="filter" data-filter="culture">
+                CULTURE
+            </button>
+
+            <button class="filter" data-filter="sustainability">
+                SUSTAINABILITY
+            </button>
+
+        </div>
+
+
+        <!-- ARTICLE CARDS -->
+        <div class="story-grid" id="storyGrid">
+
+            <article class="story-card" data-category="global">
+
+                <div class="story-image image-one"></div>
+
+                <p class="story-meta">
+                    GLOBAL TRENDS · STYLE NOTES
+                </p>
+
+                <h3>How to make a trend your own</h3>
+
+                <p class="story-description">
+                    A practical look at translating runway
+                    and street-style inspiration into everyday outfits.
+                </p>
+
+                <span class="read-label">
+                    COOL FOLKS STYLE GUIDE
+                </span>
+
+            </article>
+
+
+            <article class="story-card" data-category="streetwear">
+
+                <div class="story-image image-two"></div>
+
+                <p class="story-meta">
+                    STREETWEAR · CULTURE
+                </p>
+
+                <h3>The details behind a strong streetwear fit</h3>
+
+                <p class="story-description">
+                    Proportion, layering, texture and accessories
+                    can change the feel of familiar basics.
+                </p>
+
+                <span class="read-label">
+                    COOL FOLKS STYLE GUIDE
+                </span>
+
+            </article>
+
+
+            <article class="story-card" data-category="runway">
+
+                <div class="story-image image-three"></div>
+
+                <p class="story-meta">
+                    RUNWAY · DESIGN
+                </p>
+
+                <h3>What to look for in a new collection</h3>
+
+                <p class="story-description">
+                    Look beyond individual pieces. Notice
+                    silhouettes, colours and styling ideas.
+                </p>
+
+                <span class="read-label">
+                    EDITORIAL EXPLAINER
+                </span>
+
+            </article>
+
+
+            <article class="story-card" data-category="culture">
+
+                <div class="story-image image-four"></div>
+
+                <p class="story-meta">
+                    CULTURE · SNEAKERS
+                </p>
+
+                <h3>Why sneaker culture keeps evolving</h3>
+
+                <p class="story-description">
+                    Explore the mix of sport, music, design
+                    and community behind sneaker style.
+                </p>
+
+                <span class="read-label">
+                    CULTURE NOTES
+                </span>
+
+            </article>
+
+
+            <article class="story-card" data-category="sustainability">
+
+                <div class="story-image image-five"></div>
+
+                <p class="story-meta">
+                    SUSTAINABILITY · RE-WEAR
+                </p>
+
+                <h3>Rewear more. Style differently.</h3>
+
+                <p class="story-description">
+                    Build more combinations from the clothes
+                    you already own before buying something new.
+                </p>
+
+                <span class="read-label">
+                    COOL FOLKS STYLE GUIDE
+                </span>
+
+            </article>
+
+
+            <article class="story-card" data-category="global">
+
+                <div class="story-image image-six"></div>
+
+                <p class="story-meta">
+                    GLOBAL TRENDS · COLOUR
+                </p>
+
+                <h3>Building a wardrobe around colour</h3>
+
+                <p class="story-description">
+                    Use a simple colour palette to make
+                    separate pieces easier to combine.
+                </p>
+
+                <span class="read-label">
+                    EDITORIAL EXPLAINER
+                </span>
+
+            </article>
+
+        </div>
+
+        <p class="empty-state" id="emptyState" hidden>
+            No stories in this category yet.
+        </p>
+
+    </section>
+
+
+    <!-- EDITORIAL NOTE -->
+    <section class="source-note">
+
+        <p class="eyebrow">A NOTE ON OUR COVERAGE</p>
+
+        <p>
+            This first version contains original Cool Folks
+            style guides and editorial explainers, not live
+            news articles. Live fashion news and publisher
+            links will be added in a later update.
+        </p>
+
+    </section>
+
+
+    <!-- AI SECTION -->
+    <section class="ai-strip">
+
+        <div class="ai-inner">
+
+            <div>
+
+                <p class="eyebrow">
+                    COMING SOON / AI STYLE INSIGHT
+                </p>
+
+                <h2>
+                    See a trend.<br>
+                    Make it yours.
+                </h2>
+
+                <p>
+                    Discover how to bring new inspiration
+                    into your own wardrobe with the
+                    Cool Folks AI stylist.
+                </p>
+
+            </div>
+
+            <a href="index.html" class="light-button">
+                EXPLORE THE STORE ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <a href="index.html" class="brand">
+            cool folks.
+        </a>
+
+        <p>FASHION MOVES. MAKE IT YOURS.</p>
+
+        <a href="index.html">BACK TO SHOP ↑</a>
+
+    </footer>
+
+
+    <script src="edit.js"></script>
+
+</body>
+</html>

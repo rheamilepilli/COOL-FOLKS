@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | cool folks.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f1;
+            color: #171717;
+        }
+
+        header {
+            background: #111;
+            color: white;
+            padding: 22px 6%;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 7px;
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-size: 20px;
+            margin-bottom: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+            width: 100%;
+        }
+
+        textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #111;
+        }
+
+        .payment-option {
+            padding: 17px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-option input {
+            width: auto;
+        }
+
+        .payment-option label {
+            font-weight: normal;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 13px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item img {
+            width: 70px;
+            height: 85px;
+            object-fit: cover;
+            background: #eee;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .item-details p {
+            color: #777;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 15px;
+        }
+
+        .grand-total {
+            border-top: 1px solid #ddd;
+            padding-top: 18px;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            background: #111;
+            color: white;
+            padding: 16px;
+            border: none;
+            margin-top: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 4px;
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #555;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .error {
+            color: #b00020;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .success-panel {
+            display: none;
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border-radius: 7px;
+        }
+
+        .success-panel h2 {
+            margin-bottom: 15px;
+        }
+
+        .success-panel p {
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .success-panel a {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 14px 22px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 750px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .panel {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">cool folks.</a>
+</header>
+
+<main class="container">
+
+    <a href="index.html" class="back-link">
+        ← CONTINUE SHOPPING
+    </a>
+
+    <h1>CHECKOUT</h1>
+    <p class="subtitle">Complete your details to place your order.</p>
+
+    <div id="checkoutLayout" class="checkout-layout">
+
+        <!-- CUSTOMER INFORMATION -->
+
+        <div>
+
+            <section class="panel">
+
+                <h2>Delivery Information</h2>
+
+                <form id="checkoutForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="customerName">Full Name *</label>
+                            <input
+                                type="text"
+                                id="customerName"
+                                required
+                                maxlength="100"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                required
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                placeholder="10-digit number"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input
+                                type="email"
+                                id="email"
+                                maxlength="150"
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="address">Full Address *</label>
+                            <textarea
+                                id="address"
+                                required
+                                maxlength="500"
+                                placeholder="House number, street, area..."
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input
+                                type="text"
+                                id="city"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input
+                                type="text"
+                                id="state"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pincode">PIN Code *</label>
+                            <input
+                                type="text"
+                                id="pincode"
+                                required
+                                pattern="[0-9]{6}"
+                                maxlength="6"
+                                placeholder="6-digit PIN code"
+                            >
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Payment Method</h2>
+
+                <div class="payment-option">
+
+                    <input
+                        type="radio"
+                        id="cod"
+                        name="payment"
+                        checked
+                        disabled
+                    >
+
+                    <label for="cod">
+                        Cash on Delivery (COD)
+                    </label>
+
+                </div>
+
+                <p style="color:#888; font-size:12px; margin-top:12px;">
+                    Pay when your order is delivered.
+                </p>
+
+            </section>
+
+        </div>
+
+
+        <!-- ORDER SUMMARY -->
+
+        <div>
+
+            <section class="panel">
+
+                <h2>Your Order</h2>
+
+                <div id="orderItems"></div>
+
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <strong>₹<span id="subtotal">0</span></strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Shipping</span>
+                    <strong>Calculated later</strong>
+                </div>
+
+                <div class="total-row grand-total">
+                    <span>Order Total</span>
+                    <strong>₹<span id="grandTotal">0</span></strong>
+                </div>
+
+                <button
+                    type="submit"
+                    form="checkoutForm"
+                    class="place-order-btn"
+                    id="placeOrderButton"
+                >
+                    PLACE ORDER
+                </button>
+
+                <p id="message" class="message"></p>
+
+            </section>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER SUCCESS MESSAGE -->
+
+    <section id="successPanel" class="success-panel">
+
+        <h2>Thank you for shopping with us!</h2>
+
+        <p>Your order has been placed successfully.</p>
+
+        <p>
+            Order ID:
+            <strong id="orderId"></strong>
+        </p>
+
+        <p>
+            Order Total:
+            <strong id="successTotal"></strong>
+        </p>
+
+        <p>Payment Method: Cash on Delivery</p>
+
+        <a href="index.html">CONTINUE SHOPPING</a>
+
+    </section>
+
+</main>
+
+<script src="checkout.js"></script>
+
+</body>
+</html>

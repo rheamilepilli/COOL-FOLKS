@@ -1,0 +1,21 @@
+
+# Environment variables and API keys
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database (may contain test/customer data)
+backend/*.db
+
+# IDE and system files
+.vscode/
+.DS_Store
+Thumbs.db
